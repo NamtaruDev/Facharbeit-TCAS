@@ -1,0 +1,68 @@
+import javax.swing.*;
+import java.awt.*;
+import java.util.List;
+
+public class FlugzeugGUI extends JFrame {
+    private JPanel panelTA;
+    private JPanel panelRA;
+    private JLabel statusLabel;
+    private JTextArea trafficArea;
+    
+    public FlugzeugGUI() {
+        setTitle("TCAS Warnanzeige");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+        
+        // Oben: Statusfelder
+        JPanel panelStatus = new JPanel(new GridLayout(1, 2));
+        
+        panelTA = new JPanel();
+        panelTA.setBackground(Color.GREEN);
+        panelTA.add(new JLabel("Traffic Advisory (TA)"));
+        
+        panelRA = new JPanel();
+        panelRA.setBackground(Color.GREEN);
+        panelRA.add(new JLabel("Resolution Advisory (RA)"));
+        
+        panelStatus.add(panelTA);
+        panelStatus.add(panelRA);
+        
+        // Mitte: Statusmeldung ("Climb", "Descend" usw.)
+        statusLabel = new JLabel("Normalbetrieb", SwingConstants.CENTER);
+        statusLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        
+        // Unten: Liste mit allen Flugzeugen
+        trafficArea = new JTextArea(10, 30);
+        trafficArea.setEditable(false);
+        JScrollPane scrollPane = new JScrollPane(trafficArea);
+        
+        add(panelStatus, BorderLayout.NORTH);
+        add(statusLabel, BorderLayout.CENTER);
+        add(scrollPane, BorderLayout.SOUTH);
+        
+        setSize(400, 400);
+        setVisible(true);
+    }
+
+    public void updateAlerts(boolean alertTA, boolean alertRA, String statusText) {
+        if (alertRA) {
+            panelRA.setBackground(Color.RED);
+            panelTA.setBackground(Color.GREEN);
+        } else if (alertTA) {
+            panelTA.setBackground(Color.RED);
+            panelRA.setBackground(Color.GREEN);
+        } else {
+            panelTA.setBackground(Color.GREEN);
+            panelRA.setBackground(Color.GREEN);
+        }
+        statusLabel.setText(statusText);
+    }
+
+    public void updateTrafficList(List<Flugzeug> alleFlugzeuge) {
+        StringBuilder builder = new StringBuilder();
+        for (Flugzeug f : alleFlugzeuge) {
+            builder.append(f.toString()).append("\n");
+        }
+        trafficArea.setText(builder.toString());
+    }
+}
