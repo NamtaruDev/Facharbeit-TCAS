@@ -1,0 +1,24 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class TauMonitorGUI extends JFrame {
+
+    private JTextArea tauArea;
+
+    public TauMonitorGUI() {
+        setTitle("Tau Werte Monitor");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+
+        tauArea = new JTextArea(15, 40);
+        tauArea.setEditable(false);
+        add(new JScrollPane(tauArea), BorderLayout.CENTER);
+
+        setSize(500, 400);
+        setVisible(true);
+    }
+
+    public void updateTauDisplay(String inhalt) {
+        tauArea.setText(inhalt);
+    }
+}
